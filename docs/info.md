@@ -1,20 +1,13 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+6-bit SAR ADC. The voltage on `ua[0]` (0 to 3.3 V) is converted to DOUT[5:0], with 1 LSB = 3.3 V / 64.
+
+Test modes: TEST_EN = 1 drives the DAC from TEST_CODE. FORCE_EN = 1 replaces the comparator decision with FORCE_BIT. CMP_OBS shows the comparator output.
 
 ## How to test
 
-Explain how to use your project
+Run `clk` at 100 kHz and pulse `rst_n` low. Apply VIN, then hold START high for one clock edge. Read DOUT[5:0] when DONE goes high, about 140 µs later.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+An adjustable 0–3.3 V source on `ua[0]`.
